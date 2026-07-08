@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muralitharan R — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --paper-dim:#F1EEE5;
+    --ink:#191C2E;
+    --ink-soft:#565B77;
+    --indigo:#5B5FEF;
+    --indigo-deep:#4245C4;
+    --amber:#FFB627;
+    --mono-green:#2E8B57;
+    --line:#E4E1D8;
+    --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  ::selection{background:var(--amber);color:var(--ink);}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  section{padding:110px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+    color:var(--indigo-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--indigo-deep);display:inline-block;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,243,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:20px;padding-bottom:20px;
+  }
+  .logo{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;}
+  .logo span{color:var(--indigo);}
+  .navlinks{display:flex;gap:32px;font-size:14px;font-family:'IBM Plex Mono',monospace;}
+  .navlinks a{position:relative;padding:4px 0;color:var(--ink-soft);transition:color .2s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink);}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--indigo);
+    transition:width .25s;
+  }
+  .navlinks a:hover::after{width:100%;}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:90px;padding-bottom:90px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px,5vw,58px);
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-.01em;
+  }
+  .hero h1 .accent{color:var(--indigo);}
+  .hero p.lead{
+    margin-top:22px;max-width:46ch;color:var(--ink-soft);font-size:17px;
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 22px;border-radius:9px;font-size:14px;font-weight:500;
+    font-family:'IBM Plex Mono',monospace;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s, background .2s, border-color .2s;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--indigo-deep);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--indigo);}
+
+  /* terminal */
+  .terminal{
+    background:var(--ink);border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(25,28,46,.35);
+    border:1px solid #2b2f47;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:#20233a;border-bottom:1px solid #2b2f47;
+  }
+  .term-dot{width:10px;height:10px;border-radius:50%;}
+  .term-body{
+    padding:22px 22px 30px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#D7DAF0;
+    min-height:230px;
+  }
+  .term-body .kw{color:#8AB4FF;}
+  .term-body .fn{color:#FFB627;}
+  .term-body .str{color:#8FE3A0;}
+  .term-body .cmt{color:#6B7094;}
+  .term-body .prompt{color:#6B7094;}
+  #cursor{display:inline-block;width:8px;background:#FFB627;margin-left:2px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;}
+  .about p{color:var(--ink-soft);font-size:16px;max-width:56ch;margin-bottom:16px;}
+  .dict-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 26px;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  }
+  .dict-card .brace{color:var(--ink-soft);}
+  .dict-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);}
+  .dict-row:last-child{border-bottom:none;}
+  .dict-key{color:var(--indigo-deep);}
+  .dict-val{color:var(--ink);font-weight:500;}
+
+  /* ---------- skills ---------- */
+  .skills-intro{color:var(--ink-soft);max-width:56ch;margin-bottom:36px;}
+  .skill-code{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px;font-family:'IBM Plex Mono',monospace;font-size:15px;overflow-x:auto;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .chip{
+    padding:9px 16px;border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:13px;
+    border:1px solid var(--line);background:var(--paper-dim);transition:transform .15s, border-color .2s;
+  }
+  .chip:hover{transform:translateY(-2px);border-color:var(--indigo);}
+  .chip b{color:var(--indigo-deep);}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;}
+  .proj-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .proj-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(25,28,46,.25);}
+  .proj-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mono-green);
+  }
+  .proj-card h3{font-size:19px;}
+  .proj-card p{color:var(--ink-soft);font-size:14px;flex:1;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:6px;}
+  .proj-stack span{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);
+    background:var(--paper-dim);padding:4px 9px;border-radius:6px;
+  }
+  .proj-link{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--indigo-deep);}
+  .proj-note{
+    margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-soft);
+    border-left:2px solid var(--amber);padding-left:14px;
+  }
+
+  /* ---------- education / timeline ---------- */
+  .timeline{border-left:1px solid var(--line);margin-top:40px;padding-left:34px;position:relative;}
+  .tl-item{position:relative;padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-40px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--indigo);
+  }
+  .tl-year{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--indigo-deep);margin-bottom:4px;}
+  .tl-item h3{font-size:17px;margin-bottom:4px;}
+  .tl-item p{color:var(--ink-soft);font-size:14px;}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:var(--paper);border-radius:20px;padding:60px;margin:0 32px;}
+  .contact-inner{max-width:1036px;margin:0 auto;}
+  .contact h2{color:var(--paper);}
+  .contact .eyebrow{color:var(--amber);}
+  .contact .eyebrow::before{background:var(--amber);}
+  .contact-call{
+    font-family:'IBM Plex Mono',monospace;font-size:15px;color:#B9BCDA;margin-top:20px;line-height:1.9;
+  }
+  .contact-call .fn{color:var(--amber);}
+  .contact-call .str{color:#8FE3A0;}
+  .contact-links{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;padding:12px 20px;border-radius:9px;
+    border:1px solid #33375A;transition:border-color .2s, transform .15s;
+  }
+  .contact-links a:hover{border-color:var(--amber);transform:translateY(-2px);}
+
+  footer{
+    text-align:center;padding:36px 0 50px;color:var(--ink-soft);font-size:13px;font-family:'IBM Plex Mono',monospace;
+  }
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].visible{opacity:1;transform:translateY(0);}
+
+  @media (max-width:860px){
+    .hero-grid,.about-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .contact{padding:40px 26px;margin:0 16px;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">murali<span>tharan</span>.dev</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">b.tech ai &amp; data science · 3rd year</div>
+      <h1>Muralitharan R<br>builds things with <span class="accent">code &amp; data.</span></h1>
+      <p class="lead">19-year-old AI &amp; Data Science student who learns by shipping — small Python scripts, Java fundamentals, and web pages that turn ideas into something you can click on.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot" style="background:#FF5F57;"></div>
+        <div class="term-dot" style="background:#FEBC2E;"></div>
+        <div class="term-dot" style="background:#28C840;"></div>
+      </div>
+      <div class="term-body" id="termBody" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about" data-reveal>
+      <div class="eyebrow">about</div>
+      <h2 style="font-size:32px;margin-bottom:20px;">Still early, already building.</h2>
+      <p>I'm in my third year of B.Tech Artificial Intelligence &amp; Data Science, spending most of my time between Python notebooks, Java assignments, and the occasional late-night HTML fix.</p>
+      <p>I like projects that turn a rough idea into something working end to end — right now that means learning how the pieces of a real application fit together, from the page someone sees to the data behind it.</p>
+    </div>
+    <div data-reveal>
+      <div class="dict-card">
+        <div class="brace">student = {</div>
+        <div class="dict-row"><span class="dict-key">"name"</span><span class="dict-val">"Muralitharan R"</span></div>
+        <div class="dict-row"><span class="dict-key">"age"</span><span class="dict-val">19</span></div>
+        <div class="dict-row"><span class="dict-key">"gender"</span><span class="dict-val">"Male"</span></div>
+        <div class="dict-row"><span class="dict-key">"degree"</span><span class="dict-val">"B.Tech AI &amp; DS"</span></div>
+        <div class="dict-row"><span class="dict-key">"year"</span><span class="dict-val">3</span></div>
+        <div class="brace">}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>skills</div>
+    <h2 style="font-size:32px;" data-reveal>What I work with</h2>
+    <p class="skills-intro" data-reveal>Core languages I use for coursework, small tools, and web basics — growing this list every semester.</p>
+    <div class="skill-code" data-reveal>
+      <div><span class="cmt"># languages.py</span></div>
+      <div><span class="kw">skills</span> = [<span class="str">"Python"</span>, <span class="str">"Java"</span>, <span class="str">"HTML"</span>]</div>
+      <div style="margin-top:6px;"><span class="kw">for</span> <span class="fn">skill</span> <span class="kw">in</span> skills:</div>
+      <div>&nbsp;&nbsp;<span class="fn">practice</span>(skill)</div>
+      <div class="chips">
+        <div class="chip"><b>Python</b> — scripting, basics of data handling</div>
+        <div class="chip"><b>Java</b> — OOP fundamentals</div>
+        <div class="chip"><b>HTML</b> — structuring web pages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>projects</div>
+    <h2 style="font-size:32px;" data-reveal>Things I've built</h2>
+    <div class="proj-grid">
+      <div class="proj-card" data-reveal>
+        <div class="proj-tag">## project_01</div>
+        <h3>Add your project title</h3>
+        <p>Short description — what it does, the problem it solves, and one detail you're proud of.</p>
+        <div class="proj-stack"><span>Python</span><span>edit me</span></div>
+        <a href="#" class="proj-link">view code →</a>
+      </div>
+      <div class="proj-card" data-reveal>
+        <div class="proj-tag">## project_02</div>
+        <h3>Add your project title</h3>
+        <p>Short description — what it does, the problem it solves, and one detail you're proud of.</p>
+        <div class="proj-stack"><span>Java</span><span>edit me</span></div>
+        <a href="#" class="proj-link">view code →</a>
+      </div>
+      <div class="proj-card" data-reveal>
+        <div class="proj-tag">## project_03</div>
+        <h3>Add your project title</h3>
+        <p>Short description — what it does, the problem it solves, and one detail you're proud of.</p>
+        <div class="proj-stack"><span>HTML</span><span>edit me</span></div>
+        <a href="#" class="proj-link">view code →</a>
+      </div>
+    </div>
+    <div class="proj-note">// swap these three cards for your real coursework or personal projects before you submit.</div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>education</div>
+    <h2 style="font-size:32px;" data-reveal>Where I'm learning it</h2>
+    <div class="timeline">
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">Current — Year 3</div>
+        <h3>B.Tech, Artificial Intelligence &amp; Data Science</h3>
+        <p>Add your college name here.</p>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">Earlier</div>
+        <h3>Higher Secondary Education</h3>
+        <p>Add your school name here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <div class="contact-inner">
+      <div class="eyebrow">contact</div>
+      <h2 style="font-size:32px;">Let's talk</h2>
+      <div class="contact-call">
+        <div><span class="fn">contact</span>(</div>
+        <div>&nbsp;&nbsp;email = <span class="str">"your.email@example.com"</span>,</div>
+        <div>&nbsp;&nbsp;phone = <span class="str">"+91 XXXXX XXXXX"</span>,</div>
+        <div>&nbsp;&nbsp;location = <span class="str">"India"</span></div>
+        <div>)</div>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com">Send an email</a>
+        <a href="#" target="_blank">GitHub</a>
+        <a href="#" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Muralitharan R · built with HTML, CSS &amp; JS</footer>
+
+<script>
+  // typewriter terminal effect
+  const lines = [
+    {t:'<span class="prompt">&gt;&gt;&gt; </span><span class="kw">class</span> <span class="fn">Muralitharan</span>:', pause:250},
+    {t:'&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(self):', pause:150},
+    {t:'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.age = <span class="str">19</span>', pause:100},
+    {t:'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.course = <span class="str">"B.Tech AI&amp;DS"</span>', pause:100},
+    {t:'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.year = <span class="str">3</span>', pause:100},
+    {t:'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.skills = [<span class="str">"Python"</span>, <span class="str">"Java"</span>, <span class="str">"HTML"</span>]', pause:400},
+    {t:'<span class="cmt"># status: learning, building, shipping</span>', pause:0}
+  ];
+  const body = document.getElementById('termBody');
+  let li = 0;
+  function typeLine(){
+    if(li >= lines.length){
+      body.insertAdjacentHTML('beforeend', '<span id="cursor">&nbsp;</span>');
+      return;
+    }
+    const div = document.createElement('div');
+    body.appendChild(div);
+    const html = lines[li].t;
+    // strip tags for char-by-char typing, then restore html at end for correctness
+    let i = 0;
+    const plain = html.replace(/<[^>]*>/g,'');
+    const interval = setInterval(()=>{
+      i++;
+      div.textContent = plain.slice(0,i);
+      if(i>=plain.length){
+        clearInterval(interval);
+        div.innerHTML = html;
+        li++;
+        setTimeout(typeLine, lines[li-1].pause);
+      }
+    }, 16);
+  }
+  typeLine();
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
